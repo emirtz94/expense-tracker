@@ -1,9 +1,9 @@
-
 import 'dotenv/config';
 import express from 'express';
 import { engine } from 'express-handlebars';
 import path from 'node:path';
 import transactionRoutes from './routes/transactions';
+import { categoryService } from './services/category.service';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,7 +22,6 @@ app.engine(
 app.set('view engine', 'handlebars');
 app.set('views', path.join(__dirname, 'views'));
 
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -34,6 +33,8 @@ app.use(
 
 app.use('/', transactionRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+categoryService.seedDefaults().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 });
