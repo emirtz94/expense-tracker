@@ -33,6 +33,13 @@ class TransactionService {
       },
     });
   }
+
+  public async findAll() {
+    return prisma.transaction.findMany({
+      include: { category: true },
+      orderBy: { date: 'desc' },
+    });
+  }
 }
 
 export const transactionService = new TransactionService();

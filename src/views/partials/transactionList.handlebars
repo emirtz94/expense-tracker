@@ -1,0 +1,47 @@
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-0 pt-4">
+        <h5 class="card-title mb-0">
+            <i class="bi bi-clock-history me-2 text-primary"></i>Transaction History
+        </h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th class="text-end">Amount</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each transactions}}
+                    <tr>
+                        <td>
+                            <span class="badge" style="background-color: {{this.category.color}}; color: white;">
+                                {{this.category.icon}} {{this.category.name}}
+                            </span>
+                        </td>
+                        <td>{{this.description}}</td>
+                        <td class="text-muted">{{formatDate this.date}}</td>
+                        <td class="text-end fw-bold {{#if (eq this.type "income")}}text-success{{else}}text-danger{{/if}}">
+                            {{#if (eq this.type "income")}}+{{else}}-{{/if}}${{abs this.amount}}
+                        </td>
+                        <td>
+                            <form action="/transactions/{{this.id}}/delete" method="post" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {{else}}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No transactions yet</td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>

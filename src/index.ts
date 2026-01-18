@@ -16,6 +16,18 @@ app.engine(
     defaultLayout: 'main',
     layoutsDir: path.join(__dirname, 'views', 'layouts'),
     partialsDir: path.join(__dirname, 'views', 'partials'),
+    helpers: {
+      formatDate: (date: Date) => {
+        return new Date(date).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        })
+      },
+      eq: (a: unknown, b: unknown) => a === b,
+      abs: (num: number) => Math.abs(Number(num)).toFixed(2),
+      
+    }
   })
 );
 
