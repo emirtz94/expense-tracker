@@ -46,6 +46,15 @@ class TransactionController {
       res.status(StatusCodes.INTERNAL_SERVER_ERROR).send('Error creating transactions');
     }
   }
+
+  public async delete(req: Request, res: Response) {
+    try {
+      await transactionService.delete(parseInt(req.params.id as string))
+      res.redirect('/');
+    } catch(error) {
+      res.status(StatusCodes.INTERNAL_SERVER_ERROR).send('Error deleting transaction')
+    }
+  }
 }
 
 export const transactionController = new TransactionController();

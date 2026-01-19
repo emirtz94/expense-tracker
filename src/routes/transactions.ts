@@ -5,5 +5,5 @@ const router = Router();
 
 router.get('/', transactionController.index);
 router.post('/transactions', transactionController.create);
-
+router.post('/transactions/:id/delete', transactionController.delete)
 export default router;

@@ -57,27 +57,40 @@ class TransactionService {
         breakdown[catName].amount += Number(t.amount);
       });
 
-      return {
-        labels: Object.keys(breakdown),
-        values: Object.values(breakdown).map(b => b.amount),
-        colors: Object.values(breakdown).map(b => b.color)
-      }
+    return {
+      labels: Object.keys(breakdown),
+      values: Object.values(breakdown).map((b) => b.amount),
+      colors: Object.values(breakdown).map((b) => b.color),
+    };
   }
 
   public async getMonthlyData() {
     const transactions = await this.findAll();
 
-    const months: Record<string, {income: number, expenses: number}> = {};
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months: Record<string, { income: number; expenses: number }> = {};
+    const monthNames = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
 
-    transactions.forEach(t => {
+    transactions.forEach((t) => {
       const date = new Date(t.date);
       const key = `${date.getFullYear()}-${String(date.getMonth()).padStart(2, '0')}`;
-      if(!months[key]) {
-        months[key] = {income: 0, expenses: 0};
+      if (!months[key]) {
+        months[key] = { income: 0, expenses: 0 };
       }
 
-      if(t.type === 'income') {
+      if (t.type === 'income') {
         months[key].income += Number(t.amount);
       } else {
         months[key].expenses += Number(t.amount);
@@ -86,24 +99,35 @@ class TransactionService {
 
     const sortedKeys = Object.keys(months).sort().slice(-6);
     return {
-      labels: sortedKeys.map(k => monthNames[parseInt(k.split('-')[1])]),
-      income: sortedKeys.map(k => months[k].income),
-      expenses: sortedKeys.map(k => months[k].expenses)
-    }
+      labels: sortedKeys.map((k) => monthNames[parseInt(k.split('-')[1])]),
+      income: sortedKeys.map((k) => months[k].income),
+      expenses: sortedKeys.map((k) => months[k].expenses),
+    };
   }
 
   public async getSummary() {
     const transactions = await this.findAll();
 
-    const income = transactions.filter(t => t.type === 'income').reduce((sum: number, t) => sum + Number(t.amount), 0);
+    const income = transactions
+      .filter((t) => t.type === 'income')
+      .reduce((sum: number, t) => sum + Number(t.amount), 0);
 
-    const expenses = transactions.filter(t => t.type === 'expense').reduce((sum: number, t) => sum + Number(t.amount), 0);
+    const expenses = transactions
+      .filter((t) => t.type === 'expense')
+      .reduce((sum: number, t) => sum + Number(t.amount), 0);
 
     return {
       balance: (income - expenses).toFixed(2),
       income: income.toFixed(2),
-      expenses: expenses.toFixed(2)
-    }
+      expenses: expenses.toFixed(2),
+    };
+  }
+
+  public async delete(id: number) {
+    console.log({id})
+    return prisma.transaction.delete({
+      where: { id },
+    });
   }
 }
 
