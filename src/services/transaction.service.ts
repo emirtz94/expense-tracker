@@ -91,6 +91,20 @@ class TransactionService {
       expenses: sortedKeys.map(k => months[k].expenses)
     }
   }
+
+  public async getSummary() {
+    const transactions = await this.findAll();
+
+    const income = transactions.filter(t => t.type === 'income').reduce((sum: number, t) => sum + Number(t.amount), 0);
+
+    const expenses = transactions.filter(t => t.type === 'expense').reduce((sum: number, t) => sum + Number(t.amount), 0);
+
+    return {
+      balance: (income - expenses).toFixed(2),
+      income: income.toFixed(2),
+      expenses: expenses.toFixed(2)
+    }
+  }
 }
 
 export const transactionService = new TransactionService();

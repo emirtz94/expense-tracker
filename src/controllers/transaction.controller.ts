@@ -6,11 +6,12 @@ import { categoryService } from '../services/category.service';
 export class TransactionController {
   public async index(_req: Request, res: Response): Promise<void> {
     try {
-      const [categories, transactions, categoryData, monthlyData] = await Promise.all([
+      const [categories, transactions, categoryData, monthlyData, summary] = await Promise.all([
         categoryService.findAll(),
         transactionService.findAll(),
         transactionService.getCategoryBreakdown(),
-        transactionService.getMonthlyData()
+        transactionService.getMonthlyData(),
+        transactionService.getSummary()
       ]);
 
       res.render('home', {
@@ -22,6 +23,7 @@ export class TransactionController {
         monthlyLabels: monthlyData.labels,
         monthlyIncome: monthlyData.income,
         monthlyExpenses: monthlyData.expenses,
+        ...summary
       });
     } catch (error) {
       console.log({ error });
