@@ -26,7 +26,7 @@ app.engine(
       },
       eq: (a: unknown, b: unknown) => a === b,
       abs: (num: number) => Math.abs(Number(num)).toFixed(2),
-      
+      json: (context: unknown) => JSON.stringify(context)
     }
   })
 );
@@ -36,11 +36,19 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, '../public')));
 
 app.use('/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap/dist')));
 app.use(
   '/bootstrap-icons',
   express.static(path.join(__dirname, '../node_modules/bootstrap-icons/font'))
+);
+
+app.use(
+  '/chartjs',
+  express.static(
+    path.join(__dirname, '../node_modules/chart.js/dist')
+  )
 );
 
 app.use('/', transactionRoutes);

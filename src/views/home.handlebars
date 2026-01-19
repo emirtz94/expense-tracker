@@ -1,3 +1,5 @@
+{{> charts}}
+
 <div class="row g-4">
     <div class="col-lg-4">
         {{>transactionForm}}
@@ -6,3 +8,13 @@
         {{>transactionList}}
     </div>
 </div>
+
+<script>
+    const categoryLabels = {{{json categoryLabels}}};
+    const categoryValues = {{{json categoryValues}}};
+    const categoryColors = {{{json categoryColors}}};
+    const monthlyLabels = {{{json monthlyLabels}}};
+    const monthlyIncome = {{{json monthlyIncome}}};
+    const monthlyExpenses = {{{json monthlyExpenses}}};
+</script>
+<script src="/js/chart.js"></script>

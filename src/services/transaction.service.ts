@@ -40,6 +40,57 @@ class TransactionService {
       orderBy: { date: 'desc' },
     });
   }
+
+  public async getCategoryBreakdown() {
+    const transactions = await this.findAll();
+
+    const breakdown: Record<string, { amount: number; color: string }> = {};
+
+    transactions
+      .filter((t) => t.type === 'expense')
+      .forEach((t) => {
+        const catName = t.category.name;
+        if (!breakdown[catName]) {
+          breakdown[catName] = { amount: 0, color: t.category.color };
+        }
+
+        breakdown[catName].amount += Number(t.amount);
+      });
+
+      return {
+        labels: Object.keys(breakdown),
+        values: Object.values(breakdown).map(b => b.amount),
+        colors: Object.values(breakdown).map(b => b.color)
+      }
+  }
+
+  public async getMonthlyData() {
+    const transactions = await this.findAll();
+
+    const months: Record<string, {income: number, expenses: number}> = {};
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    transactions.forEach(t => {
+      const date = new Date(t.date);
+      const key = `${date.getFullYear()}-${String(date.getMonth()).padStart(2, '0')}`;
+      if(!months[key]) {
+        months[key] = {income: 0, expenses: 0};
+      }
+
+      if(t.type === 'income') {
+        months[key].income += Number(t.amount);
+      } else {
+        months[key].expenses += Number(t.amount);
+      }
+    });
+
+    const sortedKeys = Object.keys(months).sort().slice(-6);
+    return {
+      labels: sortedKeys.map(k => monthNames[parseInt(k.split('-')[1])]),
+      income: sortedKeys.map(k => months[k].income),
+      expenses: sortedKeys.map(k => months[k].expenses)
+    }
+  }
 }
 
 export const transactionService = new TransactionService();
