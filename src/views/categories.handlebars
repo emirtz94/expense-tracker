@@ -1,0 +1,97 @@
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-plus-circle me-2 text-primary"></i>Add Category
+                </h5>
+            </div>
+            <div class="card-body">
+                <form action="/categories" method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" name="name" class="form-control" required placeholder="Category name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="icon" class="form-label">Icon (emoji)</label>
+                        <input type="text" class="form-control" name="icon" placeholder="" maxlength="4">
+                    </div>
+                    <div class="mb-3">
+                        <label for="color" class="form-label">Color</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="color" class="form-control-color" name="color" id="colorPicker" value="#6c757d">
+                            <span id="colorValue" class="text-muted small">#6c757d</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="type" class="form-label">Type</label>
+                        <select name="type" class="form-select">
+                            <option value="expense" selected>Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-plus-lg me-2"></i>Add Category
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4 d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-tags me-2 text-primary"></i>Categories
+                </h5>
+                <a href="/" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Back to dashboard
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Icon</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Color</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each categories}}
+                                <tr>
+                                    <td class="fs-4">{{this.icon}}</td>
+                                    <td>{{this.name}}</td>
+                                    <td>
+                                        {{#if (eq this.type "income")}}
+                                            <span class="badge bg-success">Income</span>
+                                        {{else}}
+                                        <span class="badge bg-danger">Expense</span>
+                                        {{/if}}
+                                    </td>
+                                    <td>
+                                        <span class="badge" style="background-color: {{this.color}}; color: white;">{{this.color}}</span>
+                                    </td>
+                                    <td>
+                                        <form action="/categories/{{this.id}}/delete" method="post" style="display: inline;">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this category?')">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {{else}}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">No categories yet</td>
+                                </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

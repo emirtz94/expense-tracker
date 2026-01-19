@@ -3,7 +3,7 @@ import { StatusCodes } from 'http-status-codes';
 import { transactionService } from '../services/transaction.service';
 import { categoryService } from '../services/category.service';
 
-export class TransactionController {
+class TransactionController {
   public async index(_req: Request, res: Response): Promise<void> {
     try {
       const [categories, transactions, categoryData, monthlyData, summary] = await Promise.all([

@@ -3,6 +3,7 @@ import express from 'express';
 import { engine } from 'express-handlebars';
 import path from 'node:path';
 import transactionRoutes from './routes/transactions';
+import categoryRoutes from './routes/categories';
 import { categoryService } from './services/category.service';
 
 const app = express();
@@ -52,6 +53,7 @@ app.use(
 );
 
 app.use('/', transactionRoutes);
+app.use('/categories', categoryRoutes);
 
 categoryService.seedDefaults().then(() => {
   app.listen(PORT, () => {

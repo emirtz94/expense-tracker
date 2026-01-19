@@ -1,9 +1,32 @@
 import { prisma } from '../lib/prisma';
 
+interface CreateCategoryDto {
+  name: string;
+  icon: string;
+  color: string;
+  type: string;
+}
 class CategoryService {
   public async findAll() {
     return prisma.category.findMany({
       orderBy: { name: 'asc' },
+    });
+  }
+
+  public async create({ name, icon, color, type }: CreateCategoryDto) {
+    return prisma.category.create({
+      data: {
+        name,
+        icon,
+        color,
+        type,
+      },
+    });
+  }
+
+  public async delete(id: number) {
+    return prisma.category.delete({
+      where: { id },
     });
   }
 
